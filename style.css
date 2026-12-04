@@ -361,6 +361,14 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
   .about .features { grid-template-columns: 1fr 1fr; column-gap: 32px; }
 }
 
+/* Games and moments: the same glass cards and diamond lists, two to a row on wide screens */
+.moments { display: grid; gap: 16px; }
+.moments .card { display: flex; flex-direction: column; gap: 14px; }
+@media (min-width: 760px) {
+  .moments { grid-template-columns: 1fr 1fr; }
+  .moments .card { padding: 24px 26px 22px; }
+}
+
 /* Screenshots: a swipe row on phones, a tidy two-row grid on wide screens */
 .shots {
   list-style: none; margin: 0; padding: 8px max(16px, calc((100% - 1120px) / 2)) 28px;
@@ -399,7 +407,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
   .device:nth-child(n + 4) { grid-column: span 3; }
 }
 .device { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
-.device h3 { font-family: var(--font-display); font-weight: 600; font-size: 1.55rem; line-height: 1.1; }
+.device h3, .moments h3 { font-family: var(--font-display); font-weight: 600; font-size: 1.55rem; line-height: 1.1; }
 .device .eyebrow { margin-top: -6px; }
 .device .button { margin: 4px 0 6px; }
 .device ol, .steps { padding-left: 1.3em; display: grid; gap: 8px; color: var(--text-soft); }
