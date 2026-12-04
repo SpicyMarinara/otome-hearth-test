@@ -31,8 +31,10 @@
   --champagne: #e6c98a;
   --text: var(--ink);
   --text-soft: rgb(43 34 54 / 0.76);
-  --accent-text: #944763;
-  --champagne-text: #7c5a1d;
+  /* The game's #944763 and #7c5a1d, a shade deeper: on this page's glows, the hero's small label and the footer's
+     links came out under or close to 4.5:1 at the game's own values. */
+  --accent-text: #904560;
+  --champagne-text: #75551b;
   --surface: rgb(255 255 255 / 0.5);
   --surface-strong: rgb(255 255 255 / 0.74);
   --surface-solid: rgb(255 252 249 / 0.97);
@@ -417,6 +419,11 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
   padding: 56px 0 max(40px, env(safe-area-inset-bottom)); text-align: center; font-size: 0.86rem; color: var(--text-soft);
 }
 .footer p { max-width: 70ch; margin-inline: auto; }
+/* The credit, signed in the game's handwriting. */
+.credit {
+  margin-top: 18px; font-family: var(--font-hand); font-weight: 500; font-size: 1.45rem; line-height: 1.2;
+  color: var(--accent-text); transform: rotate(-1.5deg);
+}
 
 /* The screenshot viewer (viewer.js) */
 .viewer {
@@ -431,6 +438,31 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
 .viewer img { max-height: calc(100dvh - 150px); width: auto; border-radius: 18px; }
 .viewer figcaption { font-weight: 700; color: var(--text-soft); text-align: center; }
 .viewer .close { display: flex; margin: 12px auto 0; }
+
+/* Arrivals, in the game's own motion (styles.ts: of-rise with its 90 ms steps, and a tilt that settles, as its notes
+   do): a soft fade with a short rise, once. With JavaScript (the <head> script sets data-look), the hero plays on
+   load; reveal.js marks what is below the fold (.rv) and adds .in as each part scrolls into view. Only opacity and
+   the translate, scale and rotate properties move, so nothing shifts and each element's own transform (the tilted
+   handwriting, the hero phones) stays. With reduced motion, and in print, nothing moves or hides. */
+@keyframes arrive { from { opacity: 0; translate: 0 14px; scale: 0.98; } }
+@keyframes arrive-phone { from { opacity: 0; translate: 0 28px; scale: 0.95; rotate: 2deg; } }
+@media screen and (prefers-reduced-motion: no-preference) {
+  :root[data-look] .hero-text > * { animation: arrive 640ms var(--ease) backwards; }
+  :root[data-look] .hero-text > :nth-child(2) { animation-delay: 90ms; }
+  :root[data-look] .hero-text > :nth-child(3) { animation-delay: 180ms; }
+  :root[data-look] .hero-text > :nth-child(4) { animation-delay: 270ms; }
+  :root[data-look] .hero-text > :nth-child(5) { animation-delay: 360ms; }
+  :root[data-look] .hero-text > :nth-child(6) { animation-delay: 450ms; }
+  :root[data-look] .hero-text > :nth-child(7) { animation-delay: 540ms; }
+  :root[data-look] .phone { animation: arrive-phone 700ms var(--ease) 320ms backwards; }
+  :root[data-look] .phone.front { animation-delay: 440ms; }
+  .rv:not(.in) { opacity: 0; translate: 0 16px; scale: 0.985; }
+  .shots .rv:not(.in) { translate: 0 24px; scale: 0.95; rotate: -1.5deg; }
+  .rv.in {
+    transition: opacity 560ms var(--ease) var(--rv-delay, 0ms), translate 640ms var(--ease) var(--rv-delay, 0ms),
+      scale 640ms var(--ease) var(--rv-delay, 0ms), rotate 640ms var(--ease) var(--rv-delay, 0ms);
+  }
+}
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
