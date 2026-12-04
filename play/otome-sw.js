@@ -1,6 +1,7 @@
 // Otome Hearth's service worker (on the device only; the hosted app unregisters it):
 // 1. Pictures: answers <img src="/api/.../file/..."> from the files store the app keeps in IndexedDB
-//    (packages/app/src/device/idb.ts: database "otome-hearth", store "files", keyed by the path).
+//    (packages/app/src/device/idb.ts: database "otome-hearth", store "files", keyed by the path; a record is
+//    { bytes, type }, or { blob, type } when it was saved before 0.1.5).
 // 2. The installable web app (PWA): keeps the app's own files, so it opens without a network once it has been opened
 //    online. Pages are fetched from the network first and the kept copy is used offline; the build's files (their
 //    names change with every build) and the icons are kept the first time they load and served from there.
@@ -95,7 +96,9 @@ self.addEventListener("fetch", (event) => {
       readFile(decodeURI(url.pathname)).then(
         (file) =>
           file
-            ? new Response(file.blob, { headers: { "content-type": file.type, "cache-control": "no-cache" } })
+            ? new Response(file.bytes ?? file.blob, {
+                headers: { "content-type": file.type, "cache-control": "no-cache" },
+              })
             : new Response("Not found", { status: 404 }),
         () => new Response("Not found", { status: 404 }),
       ),
