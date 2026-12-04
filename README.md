@@ -10,7 +10,7 @@ The page for testers is <https://spicymarinara.github.io/otome-hearth-test/>.
 
 ## Files in this repository
 
-- `index.html`, `style.css`, `viewer.js`, `img/` and `fonts/` make up the page.
+- `index.html`, `style.css`, `look.js`, `viewer.js`, `img/` and `fonts/` make up the page. The page has both of the game's looks, Pearl and Midnight, with the screenshots of each in `img/` and `img/midnight/`.
 - `play/` is the web version of the app, built from the Otome Hearth source for the path `/otome-hearth-test/play/`.
 - The installers are attached to this repository's releases.
 

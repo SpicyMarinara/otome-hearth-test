@@ -1,5 +1,7 @@
-/* Otome Hearth's tester page, in the game's Pearl look: the colours, glass, titles, pills and fonts of
-   packages/otome-forge/.../otome-forge/theme (tokens.ts, styles.ts, fonts.ts) in the Otome Hearth repository. */
+/* Otome Hearth's tester page, in the game's two looks, Pearl and Midnight: the colours, glass, titles, pills and fonts
+   of packages/otome-forge/.../otome-forge/theme (tokens.ts, styles.ts, fonts.ts) in the Otome Hearth repository.
+   The look is data-look on <html>, set by the script in index.html's <head> (look.js keeps it in step with the
+   switch); without JavaScript, the page follows the system's setting. */
 
 @font-face {
   font-family: "Otome Cormorant";
@@ -58,13 +60,102 @@
   --font-hand: "Otome Caveat", Caveat, "Segoe Print", "Bradley Hand", cursive;
   --ease: cubic-bezier(0.22, 0.8, 0.26, 1);
   --glass-blur: blur(18px) saturate(1.45);
+  --page: var(--pearl);
+  --star: #fff;
+  --star-opacity: 0.9;
+  --quiet-hover: #fff;
+  --emblem-shadow: 0 14px 34px rgb(140 80 110 / 0.3);
+  --scrim: rgb(60 32 54 / 0.45);
+  /* Which copy of each screenshot shows: the other look's copy is never displayed, so its lazy image never loads. */
+  --pearl-only: block;
+  --midnight-only: none;
   color-scheme: light;
+}
+
+/* Midnight, the game's night look. Twice, with the same values: chosen (data-look), and without JavaScript on a
+   system set to dark. */
+:root[data-look="midnight"] {
+  --midnight: #15122b;
+  --text: var(--pearl);
+  --text-soft: rgb(247 241 236 / 0.74);
+  --accent-text: #f0c6d2;
+  --champagne-text: var(--champagne);
+  --surface: rgb(40 33 74 / 0.5);
+  --surface-strong: rgb(46 38 84 / 0.74);
+  --surface-solid: rgb(33 27 62 / 0.96);
+  --border: rgb(255 236 244 / 0.14);
+  --border-strong: rgb(255 236 244 / 0.3);
+  --highlight: rgb(255 255 255 / 0.12);
+  --panel-shadow: 0 14px 36px rgb(4 2 18 / 0.38);
+  --stage-shadow: 0 30px 80px rgb(3 1 14 / 0.7), 0 0 0 1px rgb(230 201 138 / 0.22);
+  --glow: rgb(231 166 184 / 0.42);
+  --glow-soft: rgb(231 166 184 / 0.18);
+  --title-ink: linear-gradient(100deg, var(--champagne) 0%, #fbeee3 46%, var(--rose) 100%);
+  --focus: var(--champagne);
+  --tint-strong: rgb(231 166 184 / 0.24);
+  /* The night's stage gradient, its rose, violet and gold glows repeated down the length of the page. */
+  --bg:
+    radial-gradient(1100px 760px at 8% -2%, rgb(231 166 184 / 0.34), transparent 70%),
+    radial-gradient(900px 700px at 104% 12%, rgb(128 96 220 / 0.32), transparent 70%),
+    radial-gradient(1000px 760px at 0% 34%, rgb(230 201 138 / 0.16), transparent 70%),
+    radial-gradient(900px 700px at 100% 55%, rgb(231 166 184 / 0.24), transparent 70%),
+    radial-gradient(1000px 760px at 4% 76%, rgb(128 96 220 / 0.26), transparent 70%),
+    radial-gradient(1100px 760px at 70% 102%, rgb(230 201 138 / 0.2), transparent 70%),
+    linear-gradient(180deg, #221c45 0%, var(--midnight) 52%, #0f0c22 100%);
+  --page: var(--midnight);
+  --star: rgb(255 246 230 / 0.95);
+  --star-opacity: 0.75;
+  --quiet-hover: rgb(64 54 112 / 0.9);
+  --emblem-shadow: 0 14px 34px rgb(3 1 14 / 0.55), 0 0 30px rgb(231 166 184 / 0.2);
+  --scrim: rgb(8 6 22 / 0.6);
+  --pearl-only: none;
+  --midnight-only: block;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-look]) {
+    --midnight: #15122b;
+    --text: var(--pearl);
+    --text-soft: rgb(247 241 236 / 0.74);
+    --accent-text: #f0c6d2;
+    --champagne-text: var(--champagne);
+    --surface: rgb(40 33 74 / 0.5);
+    --surface-strong: rgb(46 38 84 / 0.74);
+    --surface-solid: rgb(33 27 62 / 0.96);
+    --border: rgb(255 236 244 / 0.14);
+    --border-strong: rgb(255 236 244 / 0.3);
+    --highlight: rgb(255 255 255 / 0.12);
+    --panel-shadow: 0 14px 36px rgb(4 2 18 / 0.38);
+    --stage-shadow: 0 30px 80px rgb(3 1 14 / 0.7), 0 0 0 1px rgb(230 201 138 / 0.22);
+    --glow: rgb(231 166 184 / 0.42);
+    --glow-soft: rgb(231 166 184 / 0.18);
+    --title-ink: linear-gradient(100deg, var(--champagne) 0%, #fbeee3 46%, var(--rose) 100%);
+    --focus: var(--champagne);
+    --tint-strong: rgb(231 166 184 / 0.24);
+    --bg:
+      radial-gradient(1100px 760px at 8% -2%, rgb(231 166 184 / 0.34), transparent 70%),
+      radial-gradient(900px 700px at 104% 12%, rgb(128 96 220 / 0.32), transparent 70%),
+      radial-gradient(1000px 760px at 0% 34%, rgb(230 201 138 / 0.16), transparent 70%),
+      radial-gradient(900px 700px at 100% 55%, rgb(231 166 184 / 0.24), transparent 70%),
+      radial-gradient(1000px 760px at 4% 76%, rgb(128 96 220 / 0.26), transparent 70%),
+      radial-gradient(1100px 760px at 70% 102%, rgb(230 201 138 / 0.2), transparent 70%),
+      linear-gradient(180deg, #221c45 0%, var(--midnight) 52%, #0f0c22 100%);
+    --page: var(--midnight);
+    --star: rgb(255 246 230 / 0.95);
+    --star-opacity: 0.75;
+    --quiet-hover: rgb(64 54 112 / 0.9);
+    --emblem-shadow: 0 14px 34px rgb(3 1 14 / 0.55), 0 0 30px rgb(231 166 184 / 0.2);
+    --scrim: rgb(8 6 22 / 0.6);
+    --pearl-only: none;
+    --midnight-only: block;
+    color-scheme: dark;
+  }
 }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 body {
-  position: relative; margin: 0; min-height: 100vh; color: var(--text); background: var(--pearl);
+  position: relative; margin: 0; min-height: 100vh; color: var(--text); background: var(--page);
   font-family: var(--font-body); font-size: 1rem; line-height: 1.55;
   -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
 }
@@ -81,25 +172,26 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
 }
 .skip:focus { top: 12px; }
 
-/* The scene behind the page: Pearl's gradient, pearl glints and two slow glows, as behind every screen of the game. */
+/* The scene behind the page: the look's gradient, pearl glints (Pearl) or faint stars (Midnight) and two slow glows,
+   as behind every screen of the game. */
 .scene { position: absolute; inset: 0; z-index: -1; overflow: hidden; background: var(--bg); pointer-events: none; }
 .glints {
-  position: absolute; inset: 0; opacity: 0.9; background-size: 100% 900px;
+  position: absolute; inset: 0; opacity: var(--star-opacity); background-size: 100% 900px;
   background-image:
-    radial-gradient(1.4px 1.4px at 8% 12%, #fff 50%, transparent 52%),
-    radial-gradient(1px 1px at 22% 30%, #fff 50%, transparent 52%),
-    radial-gradient(1.6px 1.6px at 37% 8%, #fff 50%, transparent 52%),
-    radial-gradient(1px 1px at 52% 22%, #fff 50%, transparent 52%),
-    radial-gradient(1.2px 1.2px at 68% 11%, #fff 50%, transparent 52%),
-    radial-gradient(1.8px 1.8px at 84% 26%, #fff 50%, transparent 52%),
-    radial-gradient(1px 1px at 93% 6%, #fff 50%, transparent 52%),
-    radial-gradient(1.2px 1.2px at 14% 46%, #fff 50%, transparent 52%),
-    radial-gradient(1px 1px at 77% 44%, #fff 50%, transparent 52%),
-    radial-gradient(1.4px 1.4px at 46% 52%, #fff 50%, transparent 52%),
-    radial-gradient(1px 1px at 28% 64%, #fff 50%, transparent 52%),
-    radial-gradient(1.2px 1.2px at 90% 62%, #fff 50%, transparent 52%),
-    radial-gradient(1px 1px at 6% 78%, #fff 50%, transparent 52%),
-    radial-gradient(1.4px 1.4px at 60% 74%, #fff 50%, transparent 52%);
+    radial-gradient(1.4px 1.4px at 8% 12%, var(--star) 50%, transparent 52%),
+    radial-gradient(1px 1px at 22% 30%, var(--star) 50%, transparent 52%),
+    radial-gradient(1.6px 1.6px at 37% 8%, var(--star) 50%, transparent 52%),
+    radial-gradient(1px 1px at 52% 22%, var(--star) 50%, transparent 52%),
+    radial-gradient(1.2px 1.2px at 68% 11%, var(--star) 50%, transparent 52%),
+    radial-gradient(1.8px 1.8px at 84% 26%, var(--star) 50%, transparent 52%),
+    radial-gradient(1px 1px at 93% 6%, var(--star) 50%, transparent 52%),
+    radial-gradient(1.2px 1.2px at 14% 46%, var(--star) 50%, transparent 52%),
+    radial-gradient(1px 1px at 77% 44%, var(--star) 50%, transparent 52%),
+    radial-gradient(1.4px 1.4px at 46% 52%, var(--star) 50%, transparent 52%),
+    radial-gradient(1px 1px at 28% 64%, var(--star) 50%, transparent 52%),
+    radial-gradient(1.2px 1.2px at 90% 62%, var(--star) 50%, transparent 52%),
+    radial-gradient(1px 1px at 6% 78%, var(--star) 50%, transparent 52%),
+    radial-gradient(1.4px 1.4px at 60% 74%, var(--star) 50%, transparent 52%);
   animation: twinkle 7s ease-in-out infinite alternate;
 }
 .glow {
@@ -114,7 +206,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
   left: auto; right: -32vmax; top: 30vmax; opacity: 0.4; animation-duration: 28s; animation-direction: alternate-reverse;
 }
 .glow + .glow::before { background: radial-gradient(circle, rgb(230 201 138 / 0.5) 0%, transparent 68%); }
-@keyframes twinkle { from { opacity: 0.5; } to { opacity: 0.9; } }
+@keyframes twinkle { from { opacity: calc(var(--star-opacity) * 0.55); } to { opacity: var(--star-opacity); } }
 @keyframes drift { from { transform: translate3d(0, 0, 0) scale(1); } to { transform: translate3d(14%, 8%, 0) scale(1.12); } }
 
 .wrap { width: min(100% - 32px, 1120px); margin-inline: auto; }
@@ -170,16 +262,16 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.65), 0 12px 28px var(--glow), 0 0 0 1px rgb(255 255 255 / 0.3);
 }
 .button.quiet {
-  background: var(--surface-strong); border: 1px solid var(--border-strong);
+  color: var(--text); background: var(--surface-strong); border: 1px solid var(--border-strong);
   box-shadow: inset 0 1px 0 var(--highlight), var(--panel-shadow);
 }
-.button.quiet:hover { background: #fff; }
+.button.quiet:hover { background: var(--quiet-hover); }
 .button.small { min-height: 44px; padding: 0 20px; font-size: 0.94rem; }
 .button:focus-visible { outline-offset: 3px; border-radius: 999px; }
 
 /* The round emblem with its gold-to-rose ring */
 .emblem { position: relative; display: block; width: 112px; height: 112px; border-radius: 50%; }
-.emblem img { width: 100%; height: 100%; border-radius: 50%; box-shadow: 0 14px 34px rgb(140 80 110 / 0.3); }
+.emblem img { width: 100%; height: 100%; border-radius: 50%; box-shadow: var(--emblem-shadow); }
 .emblem::before {
   content: ""; position: absolute; inset: -6px; border-radius: 50%; padding: 1.5px;
   background: linear-gradient(140deg, var(--champagne), transparent 45%, var(--rose));
@@ -189,8 +281,8 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
 
 /* Hero */
 .hero {
-  display: grid; align-items: center; gap: 32px;
-  padding-top: max(44px, env(safe-area-inset-top)); padding-bottom: 24px;
+  position: relative; display: grid; align-items: center; gap: 32px;
+  padding-top: max(68px, calc(env(safe-area-inset-top) + 56px)); padding-bottom: 24px;
 }
 .hero-text { display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
 .hero-text .emblem { margin-bottom: 8px; }
@@ -198,10 +290,48 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
 .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
 .hero-phones { display: none; }
 .phone { border-radius: 26px; box-shadow: var(--stage-shadow); }
+/* Every screenshot is there in both looks (index.html); only the current look's copy is displayed and loaded. */
+.only-pearl { display: var(--pearl-only); }
+.only-midnight { display: var(--midnight-only); }
+
+/* The look switch (look.js), like the game's Settings → Look: at the top, centred over the hero on phones and at the
+   top right on wide screens. It shows once the <head> script has set a look, so not without JavaScript. */
+.look {
+  position: absolute; top: max(12px, env(safe-area-inset-top)); left: 0; right: 0; z-index: 1;
+  display: none; align-items: center; justify-content: center; gap: 10px;
+}
+:root[data-look] .look { display: flex; }
+.look-options { display: flex; gap: 2px; padding: 3px; border-radius: 999px; }
+.look-options label { position: relative; display: flex; }
+.look-options input { position: absolute; width: 1px; height: 1px; margin: 0; opacity: 0; pointer-events: none; }
+.look-options span {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 0 12px; border-radius: 999px;
+  color: var(--text-soft); font-size: 0.8rem; font-weight: 750; letter-spacing: 0.02em; white-space: nowrap;
+  cursor: pointer; transition: color 420ms var(--ease);
+}
+.look-options span:hover { color: var(--text); }
+.look-options svg { width: 15px; height: 15px; flex: none; }
+.look-options input:checked + span {
+  color: var(--ink);
+  background: linear-gradient(135deg, #f3dcaa 0%, var(--champagne) 30%, var(--rose) 100%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.6), 0 4px 14px var(--glow-soft);
+}
+.look-options input:focus-visible + span { outline: 2px solid var(--focus); outline-offset: 2px; }
+/* On a narrow phone the word "Look" goes, for screen readers only, so the three choices fit; on the narrowest the
+   choices tighten too. */
+@media (max-width: 419px) {
+  .look-label {
+    position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+  }
+}
+@media (max-width: 359px) {
+  .look-options span { gap: 5px; padding: 0 8px; font-size: 0.76rem; }
+}
 
 @media (min-width: 900px) {
   .hero { grid-template-columns: 1.05fr 0.95fr; padding-top: 72px; min-height: min(92vh, 860px); }
   .hero-text { align-items: flex-start; text-align: start; }
+  .look { justify-content: flex-end; }
   .actions { justify-content: flex-start; }
   .hero-phones { display: block; position: relative; height: 600px; }
   .phone { position: absolute; width: 290px; }
@@ -293,7 +423,10 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
   width: min(100vw - 24px, 520px); max-height: calc(100dvh - 24px); padding: 14px; border: 1px solid var(--border);
   border-radius: 26px; background: var(--surface-solid); color: var(--text); box-shadow: var(--stage-shadow);
 }
-.viewer::backdrop { background: rgb(60 32 54 / 0.45); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.viewer::backdrop {
+  /* Older Safari does not pass custom properties to ::backdrop, so it keeps Pearl's scrim there. */
+  background: var(--scrim, rgb(60 32 54 / 0.45)); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+}
 .viewer figure { display: flex; flex-direction: column; align-items: center; gap: 10px; }
 .viewer img { max-height: calc(100dvh - 150px); width: auto; border-radius: 18px; }
 .viewer figcaption { font-weight: 700; color: var(--text-soft); text-align: center; }
@@ -302,6 +435,6 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .glow, .glints { animation: none; }
-  .button, .shots img { transition: none; }
+  .button, .shots img, .look-options span { transition: none; }
   .button.primary:hover, .shots a:hover img { transform: none; }
 }
